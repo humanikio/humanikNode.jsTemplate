@@ -17,7 +17,12 @@ app.use((req, _res, next) => {
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Mount routes
+// Root-level health check (for container orchestration / health monitors)
+app.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// Mount API routes
 app.use('/api/v1', routes);
 
 export default app;
