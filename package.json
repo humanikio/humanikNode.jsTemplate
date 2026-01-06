@@ -1,13 +1,15 @@
 {
-  "name": "node-template",
+  "name": "zylo-backend-boilerplate",
   "version": "1.0.0",
-  "description": "Barebones Node.js TypeScript template",
+  "description": "Zylo Backend Boilerplate with SDK",
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
     "dev": "nodemon",
-    "build": "tsc",
-    "start": "node dist/server.js"
+    "build": "npx pnpm -r build && tsc",
+    "start": "node dist/server.js",
+    "sdk:check": "npx pnpm outdated @zylo/sdk @zylo/sdk-shared",
+    "sdk:update": "npx pnpm update @zylo/sdk @zylo/sdk-shared"
   },
   "keywords": [],
   "author": "",
@@ -17,10 +19,14 @@
     "@types/node": "^20.10.0",
     "nodemon": "^3.0.2",
     "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
     "typescript": "^5.3.3"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.47.0",
     "@types/express": "^5.0.5",
+    "@zylo/sdk": "workspace:*",
+    "@zylo/sdk-shared": "workspace:*",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^5.1.0"
