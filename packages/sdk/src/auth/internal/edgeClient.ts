@@ -12,13 +12,11 @@ import { createSignedRequest } from './hmacSigner.js';
  * Prefers explicit ZYLO_AUTH_FUNCTION_URL, falls back to constructing from SUPABASE_URL.
  */
 function getEdgeFunctionUrl(): string {
-  // Prefer explicit URL if set
   const explicitUrl = process.env.ZYLO_AUTH_FUNCTION_URL;
   if (explicitUrl) {
     return explicitUrl;
   }
 
-  // Fall back to constructing from SUPABASE_URL
   const supabaseUrl = process.env.SUPABASE_URL;
   if (!supabaseUrl) {
     throw new Error(
@@ -36,7 +34,6 @@ function getEdgeFunctionUrl(): string {
  * The new sb_publishable_... format does NOT work with Edge Functions yet.
  */
 function getAnonKey(): string {
-  // Edge Functions require the legacy JWT anon key
   const anonKey = process.env.SUPABASE_ANON_KEY;
   if (anonKey) {
     return anonKey;
@@ -84,22 +81,14 @@ export async function callEdgeFunction<TPayload, TResponse>(
   const anonKey = getAnonKey();
   const projectId = getProjectId();
 
-  console.log(`[Zylo SDK] Calling Edge Function: ${action}`);
-  console.log(`[Zylo SDK] URL: ${edgeFunctionUrl}`);
-  console.log(`[Zylo SDK] Project ID: ${projectId}`);
-  console.log(`[Zylo SDK] Auth Key (first 20 chars): ${anonKey.substring(0, 20)}...`);
-
-  // Add projectId to payload
   const payloadWithProject = {
     ...payload,
     projectId,
   };
 
-  // Create signed request
   const signedRequest = createSignedRequest(action, payloadWithProject);
 
   try {
-    console.log(`[Zylo SDK] Sending request...`);
     const response = await fetch(edgeFunctionUrl, {
       method: 'POST',
       headers: {
@@ -109,9 +98,7 @@ export async function callEdgeFunction<TPayload, TResponse>(
       body: JSON.stringify(signedRequest),
     });
 
-    console.log(`[Zylo SDK] Response status: ${response.status}`);
     const data = await response.json() as { error?: { code?: string; message?: string; details?: Record<string, unknown> } };
-    console.log(`[Zylo SDK] Response data:`, JSON.stringify(data, null, 2));
 
     if (!response.ok) {
       return {
@@ -124,8 +111,6 @@ export async function callEdgeFunction<TPayload, TResponse>(
       };
     }
 
-    // Edge Function returns { success: true, data: <actual response> }
-    // Unwrap the nested data to avoid double-wrapping
     const responseData = (data as { data?: TResponse }).data;
 
     return {
@@ -134,7 +119,6 @@ export async function callEdgeFunction<TPayload, TResponse>(
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Network error';
-    console.error(`[Zylo SDK] Edge Function error:`, error);
     return {
       success: false,
       error: {

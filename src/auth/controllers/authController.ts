@@ -2,11 +2,11 @@
  * Auth Controller
  *
  * HTTP request handlers for authentication endpoints.
- * Handles request validation, calls the auth service, and formats responses.
+ * Handles request validation, calls the SDK, and formats responses.
  */
 
 import { Request, Response } from 'express';
-import { authService } from '../services/index.js';
+import { authServer } from '@zylo/sdk';
 
 /**
  * POST /auth/signup
@@ -51,7 +51,7 @@ export async function signUp(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    const result = await authService.signUp({
+    const result = await authServer.signUp({
       email,
       password,
       displayName,
@@ -105,7 +105,7 @@ export async function signIn(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    const result = await authService.signIn({ email, password });
+    const result = await authServer.signIn({ email, password });
 
     if (!result.success) {
       // Use 401 for invalid credentials
@@ -155,7 +155,7 @@ export async function signOut(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    const result = await authService.signOut({ accessToken });
+    const result = await authServer.signOut({ accessToken });
 
     if (!result.success) {
       res.status(400).json(result);
@@ -203,7 +203,7 @@ export async function refreshToken(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    const result = await authService.refreshToken({ refreshToken });
+    const result = await authServer.refreshToken({ refreshToken });
 
     if (!result.success) {
       // Use 401 for invalid/expired tokens
@@ -253,7 +253,7 @@ export async function resetPassword(req: Request, res: Response): Promise<void> 
       return;
     }
 
-    const result = await authService.resetPassword({ email });
+    const result = await authServer.resetPassword({ email });
 
     // Always return 200 for security (don't reveal if email exists)
     res.status(200).json({ success: true });
@@ -293,7 +293,7 @@ export async function getSession(req: Request, res: Response): Promise<void> {
 
     const token = authHeader.slice(7); // Remove 'Bearer ' prefix
 
-    const session = await authService.verifyToken(token);
+    const session = await authServer.verifyToken({ token });
 
     res.status(200).json({
       success: true,

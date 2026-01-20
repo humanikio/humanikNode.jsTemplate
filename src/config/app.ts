@@ -4,14 +4,20 @@ import routes from '../routes/index.js';
 
 const app: Application = express();
 
-// CORS
-app.use(cors());
+// CORS - configurable via CORS_ORIGINS env var (comma-separated)
+const corsOrigins = process.env.CORS_ORIGINS?.split(',').map(o => o.trim()) || ['*'];
+app.use(cors({
+  origin: corsOrigins.includes('*') ? '*' : corsOrigins,
+  credentials: true,
+}));
 
-// Request logging
-app.use((req, _res, next) => {
-  console.log(`[app] ${req.method} ${req.path}`);
-  next();
-});
+// Request logging - only in development or when DEBUG is set
+if (process.env.NODE_ENV === 'development' || process.env.DEBUG) {
+  app.use((req, _res, next) => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
+    next();
+  });
+}
 
 // Middleware
 app.use(express.json());

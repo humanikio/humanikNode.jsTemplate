@@ -1,7 +1,7 @@
 {
   "name": "@zylo/sdk",
   "version": "0.1.0",
-  "description": "Zylo Backend SDK - Auth, Database, Storage, and Email for Node.js",
+  "description": "Zylo Backend SDK - Auth, Middleware, and Rate Limiting for Node.js",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -14,18 +14,6 @@
     "./auth": {
       "types": "./dist/auth/index.d.ts",
       "import": "./dist/auth/index.js"
-    },
-    "./database": {
-      "types": "./dist/database/index.d.ts",
-      "import": "./dist/database/index.js"
-    },
-    "./storage": {
-      "types": "./dist/storage/index.d.ts",
-      "import": "./dist/storage/index.js"
-    },
-    "./email": {
-      "types": "./dist/email/index.d.ts",
-      "import": "./dist/email/index.js"
     }
   },
   "files": [
@@ -42,14 +30,19 @@
     "@zylo/sdk-shared": "workspace:*"
   },
   "devDependencies": {
+    "@types/express": "^5.0.0",
     "tsup": "^8.3.0",
     "typescript": "^5.7.0"
   },
   "peerDependencies": {
-    "@supabase/supabase-js": "^2.0.0"
+    "@supabase/supabase-js": "^2.0.0",
+    "express": "^4.0.0 || ^5.0.0"
   },
   "peerDependenciesMeta": {
     "@supabase/supabase-js": {
+      "optional": true
+    },
+    "express": {
       "optional": true
     }
   },
@@ -61,9 +54,8 @@
     "sdk",
     "backend",
     "auth",
-    "database",
-    "storage",
-    "email"
+    "middleware",
+    "rate-limiting"
   ],
   "license": "MIT"
 }

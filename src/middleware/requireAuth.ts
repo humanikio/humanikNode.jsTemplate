@@ -36,15 +36,10 @@ export async function requireAuth(
   res: Response,
   next: NextFunction
 ): Promise<void> {
-  console.log('[requireAuth] Starting auth verification...');
-
   try {
-    // Extract token from Authorization header
     const authHeader = req.headers.authorization;
-    console.log('[requireAuth] Auth header present:', !!authHeader);
 
     if (!authHeader?.startsWith('Bearer ')) {
-      console.log('[requireAuth] Missing or invalid Authorization header');
       res.status(401).json({
         success: false,
         error: {
@@ -55,16 +50,10 @@ export async function requireAuth(
       return;
     }
 
-    const token = authHeader.slice(7); // Remove "Bearer " prefix
-    console.log('[requireAuth] Token extracted, length:', token.length);
-
-    // Verify token using SDK
-    console.log('[requireAuth] Calling verifyAuth...');
+    const token = authHeader.slice(7);
     const result = await verifyAuth(token);
-    console.log('[requireAuth] verifyAuth result:', result.success ? 'success' : 'failed');
 
     if (!result.success) {
-      console.log('[requireAuth] Auth failed:', result.error);
       res.status(401).json({
         success: false,
         error: {
@@ -75,8 +64,6 @@ export async function requireAuth(
       return;
     }
 
-    // Attach auth context to request
-    console.log('[requireAuth] Auth successful, user:', result.zyloUser.email);
     req.auth = {
       user: result.user,
       zyloUser: result.zyloUser,
@@ -86,7 +73,6 @@ export async function requireAuth(
 
     next();
   } catch (err) {
-    console.error('[requireAuth] Error:', err);
     res.status(500).json({
       success: false,
       error: {

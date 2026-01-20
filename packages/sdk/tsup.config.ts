@@ -10,5 +10,5 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   splitting: false,
-  external: ['@supabase/supabase-js'],
+  external: ['@supabase/supabase-js', 'express'],
 });
