@@ -16,7 +16,7 @@
  */
 
 import { Request, Response, NextFunction } from 'express';
-import { verifyAuth, AuthContext } from '@zylo/sdk';
+import { verifyAuth, AuthContext } from '@zylo/auth';
 
 // Extend Express Request type to include auth context
 declare global {

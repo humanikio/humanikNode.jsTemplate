@@ -6,7 +6,7 @@
  */
 
 import { Request, Response } from 'express';
-import { authServer } from '@zylo/sdk';
+import { authServer } from '@zylo/auth';
 
 /**
  * POST /auth/signup

@@ -52,7 +52,7 @@ router.get('/', (_req: Request, res: Response) => {
 /**
  * /api/v1/auth/*
  *
- * Authentication routes handled by @zylo/sdk-react's authService:
+ * Authentication routes handled by @zylo/auth-react's authService:
  * - POST /auth/signup
  * - POST /auth/signin
  * - POST /auth/signout

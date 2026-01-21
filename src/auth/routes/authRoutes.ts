@@ -2,7 +2,7 @@
  * Auth Routes
  *
  * Defines authentication API endpoints.
- * These are the fixed auth endpoints that @zylo/sdk-react's authService calls.
+ * These are the fixed auth endpoints that @zylo/auth-react's authService calls.
  *
  * ## Rate Limiting
  *
@@ -22,7 +22,7 @@
  */
 
 import { Router } from 'express';
-import { authRateLimit, apiRateLimit } from '@zylo/sdk';
+import { authRateLimit, apiRateLimit } from '@zylo/auth';
 import {
   signUp,
   signIn,

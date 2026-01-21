@@ -6,10 +6,8 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "nodemon",
-    "build": "npx pnpm -r build && tsc",
-    "start": "node dist/server.js",
-    "sdk:check": "npx pnpm outdated @zylo/sdk @zylo/sdk-shared",
-    "sdk:update": "npx pnpm update @zylo/sdk @zylo/sdk-shared"
+    "build": "tsc",
+    "start": "node dist/server.js"
   },
   "keywords": [],
   "author": "",
@@ -25,8 +23,6 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.47.0",
     "@types/express": "^5.0.5",
-    "@zylo/sdk": "workspace:*",
-    "@zylo/sdk-shared": "workspace:*",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^5.1.0"
