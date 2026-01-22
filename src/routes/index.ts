@@ -6,8 +6,8 @@
  *
  * Route Structure:
  * - /api/v1/health     - Health check
- * - /api/v1/auth/*     - Authentication endpoints (fixed, used by sdk-react authService)
- * - /api/v1/*          - Custom endpoints (use authenticatedClient on frontend)
+ * - /api/v1/auth/*     - Authentication endpoints
+ * - /api/v1/*          - Custom endpoints
  */
 
 import { Router, Request, Response } from 'express';
@@ -37,7 +37,7 @@ router.get('/health', (_req: Request, res: Response) => {
  */
 router.get('/', (_req: Request, res: Response) => {
   res.status(200).json({
-    message: 'Zylo API v1.0.0',
+    message: 'API v1.0.0',
     endpoints: {
       auth: '/api/v1/auth',
       health: '/api/v1/health',
@@ -46,13 +46,13 @@ router.get('/', (_req: Request, res: Response) => {
 });
 
 // ============================================================
-// Auth Routes (Fixed endpoints for sdk-react authService)
+// Auth Routes
 // ============================================================
 
 /**
  * /api/v1/auth/*
  *
- * Authentication routes handled by @zylo/auth-react's authService:
+ * Authentication routes:
  * - POST /auth/signup
  * - POST /auth/signin
  * - POST /auth/signout
@@ -69,8 +69,8 @@ router.use('/auth', authRoutes);
 // Example: Protected endpoint using requireAuth middleware
 // import { requireAuth } from '../middleware/requireAuth.js';
 // router.post('/your-endpoint', requireAuth, (req: Request, res: Response) => {
-//   const { zyloUser, projectId } = req.auth!;
-//   res.json({ success: true, user: zyloUser });
+//   const { user, projectId } = req.auth!;
+//   res.json({ success: true });
 // });
 
 // Example: Add route modules
