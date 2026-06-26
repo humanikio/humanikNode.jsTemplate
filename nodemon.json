@@ -2,7 +2,7 @@
   "watch": ["src"],
   "ext": "ts",
   "ignore": ["src/**/*.spec.ts", "node_modules", "src/temp/**"],
-  "exec": "tsx src/server.ts",
+  "exec": "tsx src/index.ts",
   "restartable": "rs",
   "env": {
     "NODE_ENV": "development"
